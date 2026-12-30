@@ -1,0 +1,145 @@
+@media (max-width: 1160px) {
+  .projectInfo .micro {
+    font-size: 11px;
+  }
+}
+@media (max-width: 850px) {
+  .menuBtn {
+    display: flex;
+  }
+  .topbar > nav {
+    display: none;
+  }
+  .sectionTitle {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .project {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 9px;
+    gap: 10px;
+    border-radius: 20px;
+  }
+  .art {
+    min-height: 0;
+    aspect-ratio: 1.46;
+  }
+  .project h3 {
+    margin: 32px 0 17px;
+  }
+  .projectInfo {
+    padding: 18px 12px;
+  }
+  .projectInfo .micro {
+    font-size: 11px;
+  }
+  .tags {
+    margin-bottom: 27px;
+  }
+  .split,
+  .bio,
+  .story section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .split h2 br {
+    display: none;
+  }
+  .split h2 br:after {
+    content: " ";
+  }
+  .bio h2 {
+    margin-top: 20px;
+  }
+  .job {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .job h3 {
+    font-size: 26px;
+  }
+  .closing .sign {
+    display: none;
+  }
+  .closing {
+    padding: 34px 23px;
+  }
+  .footline {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .footline span {
+    width: 100%;
+  }
+  .footline a {
+    font-size: 14px;
+  }
+  .story section {
+    padding: 32px 0;
+    gap: 16px;
+  }
+  .specs {
+    flex-direction: column;
+    gap: 18px;
+    font-size: 15px;
+  }
+  .study .art {
+    aspect-ratio: 1.45;
+  }
+  .study .browser {
+    width: 95%;
+  }
+  .dots {
+    padding: 5px;
+  }
+  .dots i {
+    width: 5px;
+    height: 5px;
+  }
+  .study {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 390px) {
+  .answer {
+    padding-left: 0;
+  }
+  h2 {
+    font-size: 40px;
+  }
+  .email {
+    font-size: 5.15vw;
+    gap: 4px;
+  }
+  .closing h2 {
+    font-size: 59px;
+  }
+  .footline {
+    gap: 8px;
+  }
+  .footline a {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .portrait {
+    --drift: 0px !important;
+  }
+}
+@media (forced-colors: active) {
+  .pill,
+  .menuBtn {
+    border: 1px solid ButtonText;
+  }
+}

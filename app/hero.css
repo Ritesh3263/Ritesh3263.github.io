@@ -1,0 +1,319 @@
+/* The two panels follow the 1280 × 800 design. The photo scales with the poster. */
+.hero {
+  --edge: clamp(10px, 1.094vw, 21px);
+  width: 100%;
+  max-width: 1920px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 57.5% 35%;
+  column-gap: 3.59%;
+  padding-block: var(--edge);
+  color: #191714;
+}
+.poster {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  margin-left: var(--edge);
+  width: 100%;
+  overflow: hidden;
+  border-radius: clamp(17px, 1.72vw, 32px);
+  background: #ff571f;
+}
+/* Apply the gradient to the child so its radius responds to the poster width. */
+.poster:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 96cqw at 44% 23%, #ff8b30, #ff571f 64%, #bd320b);
+}
+.masthead,
+.identity,
+.location,
+.heroLinks,
+.resumeLink,
+.panel nav {
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  position: relative;
+  z-index: 3;
+  justify-content: space-between;
+  padding: clamp(12px, 2.32cqw, 26px) 5.6cqw 0 4cqw;
+}
+.identity {
+  gap: 2.7cqw;
+  font-size: clamp(15px, 2.3cqw, 24px);
+  letter-spacing: -0.04em;
+  min-height: 44px;
+  font-weight: 710;
+}
+.identity b {
+  font-size: clamp(23px, 3.68cqw, 40px);
+  letter-spacing: -0.08em;
+  font-weight: 760;
+}
+.location {
+  gap: 9px;
+  font-size: clamp(11px, 1.76cqw, 16px);
+}
+.name {
+  position: absolute;
+  left: 0;
+  top: clamp(62px, 11cqh, 17cqw);
+  width: 100%;
+  font-family: Impact, Shoulders, sans-serif;
+  font-size: 275px;
+  font-weight: 900;
+  font-synthesis: none;
+  letter-spacing: 0;
+  user-select: none;
+  pointer-events: none;
+  transition: translate 0.28s ease-out;
+  translate: calc(var(--drift, 0px) * -0.4) 0;
+}
+.portrait {
+  position: absolute;
+  bottom: -1px;
+  left: 44%;
+  width: min(107cqw, 83.4cqh);
+  max-width: none;
+  transform: translateX(calc(-50% + var(--drift, 0px)));
+  transition: transform 0.32s cubic-bezier(0.22, 0.64, 0.36, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+.scrollWork {
+  position: absolute;
+  z-index: 2;
+  left: 3.8cqw;
+  bottom: 3.8cqw;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 6.5cqw, 64px);
+  aspect-ratio: 1;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.scrollWork svg,
+.mini svg,
+.resumeLink svg {
+  transition: transform 0.22s ease;
+}
+.scrollWork:hover svg,
+.resumeLink:hover svg {
+  transform: translateY(3px);
+}
+.mini:hover svg {
+  transform: translate(2px, -2px);
+}
+.panel {
+  margin-left: var(--edge);
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(500px, calc(100svh - 2 * var(--edge)), max(680px, min(73vw, 1290px)));
+  padding: clamp(10px, 1.25vw, 24px) 0 clamp(22px, 3.15vw, 60px);
+  gap: clamp(24px, 2.2vw, 42px);
+}
+.panel nav {
+  justify-content: space-between;
+  font-weight: 690;
+  font-size: clamp(13px, 3.36cqw, 21px);
+  letter-spacing: -0.035em;
+}
+.panel nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.panel nav a:not(.mini):hover,
+.resumeLink:hover {
+  color: #aa350f;
+}
+.panel .mini {
+  background: #191714;
+  color: white;
+  padding: 0 4cqw;
+  gap: 3cqw;
+  border-radius: 50px;
+  min-height: clamp(44px, 10.25cqw, 64px);
+  font-size: inherit;
+  font-weight: inherit;
+  transition: background 0.24s;
+}
+.panel .mini:hover {
+  background: #aa350f;
+}
+.intro {
+  padding-top: clamp(8px, 6cqw, 36px);
+}
+.burst {
+  width: 9.82cqw;
+  color: #ff571f;
+  margin-bottom: 7.55cqw;
+}
+.intro h1 {
+  font-size: 10.85cqw;
+  line-height: 1.06;
+  letter-spacing: -0.062em;
+  font-weight: 706;
+}
+.intro h1 span:last-child {
+  color: #aa350f;
+  display: block;
+}
+.intro p {
+  margin-top: 4.9cqw;
+  max-width: 95%;
+  font-size: clamp(16px, 4.46cqw, 28px);
+  line-height: 1.5;
+  letter-spacing: -0.014em;
+}
+.heroLinks {
+  margin-top: 9.15cqw;
+  gap: 8cqw;
+}
+.heroLinks a {
+  font-size: clamp(15px, 3.8cqw, 22px);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.heroLinks .pill {
+  justify-content: space-between;
+  width: 41cqw;
+  min-width: 150px;
+  min-height: clamp(51px, 12.95cqw, 76px);
+  padding: 1.65cqw 1.65cqw 1.65cqw 4.9cqw;
+  gap: 6px;
+}
+.heroLinks .coin {
+  width: clamp(35px, 9.2cqw, 56px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.resumeLink {
+  gap: 8px;
+  min-height: 44px;
+}
+.proof {
+  display: grid;
+  grid-template-columns: 35fr 40fr 25fr;
+  border-top: 1px solid #d8d4cb;
+  padding-top: 4.65cqw;
+  font-size: clamp(12px, 3.13cqw, 20px);
+  letter-spacing: -0.026em;
+  line-height: 1.35;
+}
+.proof b {
+  display: block;
+  font-size: 9.82cqw;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin-bottom: 1cqw;
+}
+@media (width > 850px) and (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 53.5% 40%;
+    column-gap: 3%;
+  }
+  .panel {
+    margin-left: 0;
+  }
+  .intro p {
+    max-width: 100%;
+  }
+}
+@media (max-width: 850px) {
+  .hero {
+    display: block;
+    max-width: 640px;
+    padding: 8px;
+  }
+  .poster {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 374/382;
+  }
+  .masthead {
+    padding: 8px 12px 0 17px;
+  }
+  .masthead .menuBtn {
+    height: 44px;
+    width: 52px;
+    border-radius: 30px;
+  }
+  .location,
+  .scrollWork,
+  .panel nav {
+    display: none;
+  }
+  .identity {
+    font-size: clamp(14px, 3.75cqw, 20px);
+    gap: 4.2cqw;
+  }
+  .identity b {
+    font-size: clamp(22px, 5.88cqw, 32px);
+  }
+  .name {
+    font-size: 230px;
+    top: max(48px, 13.4cqw);
+    translate: 0;
+  }
+  .portrait {
+    width: 79cqw;
+    left: 44.5%;
+    transform: translateX(-50%);
+  }
+  .panel {
+    margin: 0;
+    min-height: auto;
+    padding: clamp(22px, 6.2vw, 38px) 4% 10px;
+    gap: clamp(30px, 9.8vw, 52px);
+  }
+  .intro {
+    padding: 0;
+  }
+  .burst {
+    display: none;
+  }
+  .intro h1 {
+    font-size: 9.9cqw;
+  }
+  .intro p {
+    font-size: clamp(16px, 4.8cqw, 23px);
+    margin-top: 5.5cqw;
+    max-width: 100%;
+    line-height: 1.42;
+  }
+  .heroLinks {
+    margin-top: 7.8cqw;
+  }
+  .heroLinks .pill {
+    width: 45cqw;
+    min-width: 142px;
+  }
+  .proof {
+    font-size: clamp(11px, 3.25cqw, 17px);
+    padding-top: 4cqw;
+  }
+  .proof b {
+    font-size: 8cqw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro,
+  .name {
+    animation: enter 0.32s cubic-bezier(0.22, 0.78, 0.22, 1) both;
+  }
+  .burst {
+    transition: transform 0.3s ease-out;
+  }
+  .intro:hover .burst {
+    transform: rotate(30deg);
+  }
+}

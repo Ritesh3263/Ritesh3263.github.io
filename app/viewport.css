@@ -1,0 +1,662 @@
+/* Reserve space for the bar when following a URL fragment, even before hydration. */
+:root {
+  --section-offset: 92px;
+  --section-space: clamp(64px, 11svh, 135px);
+}
+html {
+  scrollbar-gutter: stable;
+}
+.section:not(.study),
+footer {
+  margin-top: var(--section-space);
+}
+.section:not(.study) {
+  margin-bottom: var(--section-space);
+}
+.bio {
+  margin-bottom: var(--section-space);
+}
+.sectionTitle {
+  margin-bottom: clamp(20px, 3.8svh, 56px);
+}
+#work h2,
+#experience h2,
+.split h2 {
+  font-size: clamp(46px, min(6.2vw, 9svh), 110px);
+}
+.stack {
+  gap: clamp(20px, 4svh, 46px);
+}
+.project {
+  scroll-margin-top: 4px;
+}
+.project .art {
+  min-height: min(48svh, 430px);
+}
+.projectInfo {
+  padding-block: clamp(20px, 3.3svh, 42px);
+}
+.project h3 {
+  margin: clamp(22px, 5svh, 65px) 0 16px;
+  font-size: clamp(36px, min(4.2vw, 6.8svh), 74px);
+}
+.project p,
+.answer p {
+  font-size: clamp(16px, min(1.37vw, 2.5svh), 22px);
+}
+.tags {
+  margin: clamp(14px, 2.6svh, 25px) 0 clamp(20px, 3.6svh, 38px);
+}
+summary {
+  padding-block: clamp(16px, 2.65svh, 30px);
+  font-size: clamp(22px, min(2.5vw, 4.5svh), 43px);
+}
+.job {
+  padding-block: clamp(16px, 2.35svh, 31px);
+}
+.job p {
+  font-size: clamp(16px, min(1.25vw, 2svh), 21px);
+  line-height: 1.44;
+}
+.closing {
+  padding-block: clamp(28px, 6svh, 86px);
+}
+.closing h2 {
+  font-size: clamp(60px, min(9vw, 14svh), 150px);
+}
+@media (max-height: 699px) {
+  :root {
+    --section-offset: 73px;
+  }
+  .topbar {
+    padding-block: 7px;
+  }
+  .projectInfo {
+    padding-block: 16px;
+  }
+  .project h3 {
+    margin: 20px 0 12px;
+  }
+  .project .tags {
+    margin: 14px 0 18px;
+  }
+  .sectionTitle {
+    margin-bottom: 18px;
+  }
+  .job {
+    padding-block: 15px;
+  }
+  .closing h2 {
+    margin-block: 14px;
+  }
+  .closing p {
+    margin-bottom: 16px;
+  }
+  .footline {
+    padding-block: 16px;
+  }
+}
+@media (width>850px) {
+  .intro {
+    padding-top: min(3svh, 26px);
+  }
+  .burst {
+    width: clamp(28px, min(9.82cqw, 5.6svh), 60px);
+    margin-bottom: min(7.55cqw, 4.3svh);
+  }
+  .intro h1 {
+    font-size: min(10.85cqw, max(38px, 7.1svh));
+  }
+  .intro p {
+    margin-top: min(4.9cqw, 2.8svh);
+    font-size: clamp(16px, min(4.46cqw, 2.8svh), 28px);
+  }
+  .heroLinks {
+    margin-top: min(9.15cqw, 5.1svh);
+  }
+  .proof {
+    padding-top: min(4.65cqw, 2.65svh);
+  }
+  .proof b {
+    font-size: min(9.82cqw, 6svh);
+  }
+  .panel {
+    padding-bottom: min(3.15vw, 5svh);
+    gap: clamp(16px, 3.4svh, 42px);
+  }
+
+  .project h3 {
+    letter-spacing: -0.06em;
+  }
+  .project .tags {
+    gap: 6px;
+  }
+  .project .tags li {
+    padding: 5px 10px;
+  }
+}
+@media (width>850px) and (min-aspect-ratio: 17/9) {
+  .panel {
+    padding-block: 10px 18px;
+    gap: 16px;
+  }
+  .intro {
+    padding-top: 0;
+  }
+  .burst {
+    margin-bottom: 2.8svh;
+  }
+  .heroLinks {
+    margin-top: 3.2svh;
+  }
+  .name {
+    font-size: 275px;
+    max-height: 38cqh;
+  }
+  .heroLinks .pill {
+    min-height: 48px;
+    width: fit-content;
+    gap: 23px;
+    padding: 6px 6px 6px 20px;
+  }
+  .heroLinks .coin {
+    width: 38px;
+  }
+  .panel .mini {
+    min-height: 44px;
+  }
+  .proof {
+    padding-top: 2svh;
+  }
+  .proof b {
+    font-size: clamp(27px, 5.4svh, 48px);
+  }
+}
+@media (max-width: 850px) {
+  :root {
+    --section-space: clamp(52px, 9svh, 92px);
+  }
+  .hero {
+    max-width: clamp(455px, 58svh, 640px);
+  }
+  .poster {
+    aspect-ratio: auto;
+    height: clamp(230px, min(98vw, 47svh), 632px);
+  }
+  .portrait {
+    width: min(81cqw, 81cqh);
+  }
+  .name {
+    top: max(49px, min(13cqw, 13cqh));
+  }
+  .panel {
+    padding-top: clamp(16px, 2.9svh, 32px);
+    gap: clamp(19px, 3.8svh, 40px);
+  }
+  .intro h1 {
+    font-size: min(9.9cqw, max(32px, 4.95svh));
+  }
+  .intro p {
+    margin-top: clamp(12px, 2svh, 20px);
+    font-size: clamp(16px, min(4.8cqw, 2.18svh), 21px);
+  }
+  .heroLinks {
+    margin-top: clamp(16px, 2.9svh, 29px);
+  }
+  .proof {
+    padding-top: clamp(10px, 1.7svh, 17px);
+  }
+  .proof b {
+    font-size: clamp(24px, min(8cqw, 3.8svh), 37px);
+  }
+  .sectionTitle {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .sectionTitle p {
+    font-size: 16px;
+    line-height: 1.34;
+    max-width: 48ch;
+  }
+  #work h2,
+  #experience h2,
+  .split h2 {
+    font-size: clamp(37px, 9.8vw, 57px);
+  }
+  .project .art {
+    min-height: 0;
+    aspect-ratio: auto;
+    height: clamp(144px, min(62vw, 29svh), 345px);
+  }
+  .project {
+    gap: 0;
+  }
+  .project .browser {
+    max-width: min(90%, 52svh);
+  }
+  .projectInfo {
+    padding: 18px 12px 12px;
+  }
+  .project h3 {
+    font-size: clamp(30px, 8.2vw, 46px);
+    margin: 18px 0 10px;
+  }
+  .project p,
+  .answer p {
+    line-height: 1.44;
+  }
+  .project .tags {
+    margin: 15px 0 18px;
+    gap: 5px;
+  }
+  .project .tags li {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  .project .pill {
+    min-height: 46px;
+    padding: 5px 5px 5px 17px;
+  }
+  .project .coin {
+    width: 36px;
+    height: 36px;
+  }
+  .split {
+    gap: 22px;
+  }
+  summary {
+    gap: 12px;
+    font-size: clamp(20px, 5.6vw, 28px);
+    padding-block: 18px;
+  }
+  .answer {
+    padding: 0 0 12px;
+  }
+  .answer a {
+    margin-top: 6px;
+  }
+  .bio {
+    padding: clamp(21px, 5vw, 37px);
+    gap: 20px;
+  }
+  .bio p {
+    font-size: 16px;
+    line-height: 1.46;
+  }
+  .bio p + p {
+    margin-top: 12px;
+  }
+  .bio h2 {
+    margin-top: 12px;
+    font-size: clamp(34px, 8.8vw, 50px);
+  }
+  .job {
+    gap: 8px;
+    padding-block: 21px;
+  }
+  .job h3 {
+    margin-bottom: 4px;
+  }
+  .closing h2 {
+    font-size: clamp(48px, 13.6vw, 78px);
+  }
+}
+@media (max-width: 850px) and (max-height: 740px) {
+  .poster {
+    height: clamp(218px, 44svh, 390px);
+  }
+  .panel {
+    padding-top: 16px;
+    gap: 18px;
+  }
+  .intro p {
+    margin-top: 11px;
+    line-height: 1.34;
+  }
+  .heroLinks {
+    margin-top: 14px;
+  }
+  .heroLinks .pill {
+    min-height: 46px;
+  }
+  .proof {
+    padding-top: 9px;
+  }
+  .sectionTitle {
+    margin-bottom: 14px;
+  }
+  #work .sectionTitle p {
+    display: none;
+  }
+  .project .art {
+    height: clamp(118px, 24svh, 182px);
+  }
+  .projectInfo {
+    padding: 12px 9px 7px;
+  }
+  .project h3 {
+    margin: 11px 0 8px;
+  }
+  .project .tags {
+    margin: 11px 0 13px;
+  }
+  .project .tags li {
+    padding: 4px 7px;
+  }
+  .project p {
+    line-height: 1.37;
+  }
+  summary {
+    padding-block: 13px;
+  }
+}
+@media (min-width: 620px) and (max-width: 850px) and (max-height: 740px) {
+  .hero {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 45% 51%;
+    column-gap: 3%;
+    align-items: center;
+  }
+  .poster {
+    height: max(335px, calc(100svh - 16px));
+    max-height: min(530px, 60vw);
+  }
+  .panel {
+    padding: 15px 0;
+  }
+  .portrait {
+    width: min(110cqw, 79cqh);
+  }
+  .name {
+    top: clamp(58px, 16cqh, 100px);
+  }
+  .heroLinks {
+    gap: 5cqw;
+  }
+  .proof {
+    font-size: 12px;
+  }
+}
+@media (min-width: 660px) and (max-width: 850px) {
+  .project {
+    display: grid;
+    grid-template-columns: 49% 51%;
+  }
+  .project .art {
+    height: auto;
+  }
+  .project .browser {
+    max-width: 90%;
+  }
+  .projectInfo {
+    padding: 15px;
+  }
+  .project h3 {
+    font-size: 32px;
+  }
+  .project .tags li {
+    font-size: 11px;
+  }
+  .job {
+    grid-template-columns: 38% 1fr;
+    gap: 12px;
+  }
+  .job .micro {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.2s ease-out,
+        content-visibility 0.2s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+}
+/* Each navigable section can grow past its landing space if the visitor
+   enlarges text. No scroll snapping or hidden page overflow is needed. */
+.hero {
+  min-height: 100svh;
+}
+.workLead,
+#services,
+#contact {
+  min-height: calc(100svh - var(--section-offset) - 16px);
+}
+.workLead,
+#contact {
+  display: flex;
+  flex-direction: column;
+}
+.workLead .project,
+.closing {
+  flex: 1 0 auto;
+}
+#services {
+  overflow-anchor: none;
+  align-content: center;
+}
+#contact {
+  min-height: calc(100svh - var(--section-offset));
+  padding-top: 4px;
+}
+#contact .closing {
+  padding-block: clamp(25px, 4.5svh, 76px);
+}
+#experience {
+  margin-bottom: clamp(12px, 2.8svh, 39px);
+}
+@media (width>850px) {
+  .workLead .projectInfo {
+    padding-block: clamp(20px, 4.5svh, 65px);
+  }
+  .workLead h3 {
+    margin-top: clamp(30px, 6.8svh, 92px);
+  }
+  .job {
+    padding-block: clamp(9px, calc(5svh - 22px), 32px);
+  }
+  .job h3 {
+    font-size: clamp(21px, min(2vw, 3.5svh), 33px);
+    margin-bottom: 5px;
+  }
+}
+@media (width<=850px) and (min-height: 741px), (width < 620px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .poster {
+    flex: none;
+  }
+  .panel {
+    flex: 1 0 auto;
+    justify-content: space-evenly;
+    max-height: 650px;
+  }
+  .workLead .project {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .workLead .art {
+    flex: 1 0 auto;
+    min-height: clamp(128px, 23svh, 350px);
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .workLead .projectInfo {
+    flex: 0 0 auto;
+  }
+  .workLead .project .art.parcel img {
+    object-fit: contain;
+  }
+  .hero .panel .intro,
+  .hero .panel .proof {
+    width: 100%;
+  }
+}
+@media (min-width: 620px) and (max-width: 850px) and (min-height: 741px) {
+  .workLead .projectInfo {
+    padding: 24px;
+  }
+  .workLead h3 {
+    font-size: 42px;
+  }
+  .workLead .project p {
+    font-size: 18px;
+  }
+  .workLead .project .tags li {
+    font-size: 13px;
+  }
+  .split {
+    gap: 34px;
+  }
+  .split summary {
+    padding-block: 28px;
+  }
+  .split .answer p {
+    font-size: 19px;
+  }
+}
+@media (width<350px) {
+  .workLead .projectInfo {
+    padding-block: 9px 4px;
+  }
+  .workLead .project .tags {
+    margin-block: 8px 10px;
+  }
+  .workLead .art {
+    min-height: 112px;
+  }
+  .workLead .project h3 {
+    font-size: 28px;
+  }
+  .workLead .project .micro {
+    letter-spacing: 0;
+  }
+  .bio {
+    padding: 15px;
+    gap: 12px;
+  }
+  .bio h2 {
+    font-size: 30px;
+    margin-top: 8px;
+  }
+  .bio p {
+    font-size: 15px;
+    line-height: 1.39;
+  }
+}
+@media (min-width: 620px) and (max-height: 490px) {
+  .workLead .project {
+    display: grid;
+    grid-template-columns: 51% 49%;
+  }
+  .workLead .project .art {
+    height: auto;
+  }
+  .workLead .projectInfo {
+    padding: 5px 10px;
+  }
+  .workLead .project .micro,
+  .workLead .tags,
+  #work .sectionTitle p {
+    display: none;
+  }
+  .workLead .project h3 {
+    font-size: 28px;
+    margin: 0 0 6px;
+  }
+  .workLead .project p {
+    font-size: 15px;
+    line-height: 1.33;
+    margin-bottom: 12px;
+  }
+  .workLead .project .pill {
+    min-height: 44px;
+    padding-block: 4px;
+  }
+  .workLead .sectionTitle {
+    margin-bottom: 10px;
+  }
+  #work h2 {
+    font-size: 34px;
+  }
+  #services {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 3%;
+  }
+  #services h2 {
+    font-size: 33px;
+  }
+  #services summary {
+    font-size: 18px;
+    padding-block: 9px;
+  }
+  .answer p {
+    font-size: 14px;
+  }
+  .answer {
+    padding: 0 0 4px;
+  }
+  .answer a {
+    min-height: 30px;
+    margin: 2px 0;
+  }
+  .closing .micro {
+    display: none;
+  }
+  #contact .closing {
+    padding: 16px 24px;
+  }
+  #contact .closing h2 {
+    font-size: 42px;
+    margin: 0 0 8px;
+  }
+  #contact p {
+    max-width: 55ch;
+    font-size: 15px;
+    margin-bottom: 7px;
+  }
+  .copy {
+    min-height: 34px;
+  }
+  .footline {
+    font-size: 12px;
+    gap: 14px;
+    padding: 14px 0;
+  }
+  .footline span {
+    width: auto;
+  }
+  dialog {
+    padding: 12px 24px;
+  }
+  dialog nav {
+    margin: 10px 0 14px;
+  }
+  dialog nav a {
+    font-size: 21px;
+    padding: 8px 0 !important;
+  }
+}
+@media (max-height: 699px) and (width>850px) {
+  .workLead .projectInfo {
+    padding-block: 14px;
+  }
+  .workLead h3 {
+    margin-top: 20px;
+  }
+}
