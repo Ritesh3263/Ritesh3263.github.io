@@ -23,7 +23,9 @@ export type Project = {
   title: string;
   type: string;
   tags: string[];
+  tagsLabel?: string;
   image: string;
+  imageSize?: readonly [width: number, height: number];
   alt: string;
   summary: string;
   role: string;
@@ -64,6 +66,68 @@ export const projects: Project[] = [
     ],
     result:
       "I brought a Shopify store and an Amazon catalog to market and ran the campaigns that supported them. Managing inventory, fulfillment and returns gave me a practical reason to keep the promises in an ad consistent with the product page.",
+  },
+  {
+    slug: "chatdeck",
+    title: "ChatDeck",
+    type: "Real estate chatbot prototype",
+    tags: ["Conversational UI", "Lead qualification", "Real estate"],
+    tagsLabel: "Focus",
+    image: "chatdeck",
+    imageSize: [1104, 648],
+    alt: "ChatDeck demo showing a property conversation beside the completed enquiry summary for an agent",
+    summary:
+      "A guided chatbot prototype for property websites. It answers a sample listing question and turns the buyer’s preferences into an enquiry an agent can use.",
+    role: "Web developer",
+    scope: "Listing widget, guided conversation and agent handoff",
+    challenge:
+      "When a buyer asks about a home, the agent also needs to know the buyer’s budget, timing and preferred viewing slot. ChatDeck explores how to collect those details while the buyer is still on the listing page.",
+    decisions: [
+      [
+        "Start with the property the buyer is viewing",
+        "The listing mockup puts the chat next to the property details. The guided demo starts with a question about 2 BHK availability at Juniper Court, a sample listing in Wakad, Pune.",
+      ],
+      [
+        "Capture the details as the conversation unfolds",
+        "The buyer picks a budget and move-in timeline, then chooses a preferred viewing slot. A side-by-side summary fills in with each reply, so visitors can see what an agent would receive.",
+      ],
+    ],
+    result:
+      "The public demo completes a simulated enquiry in the browser using preset replies. It shows the handoff with four fields: listing, budget, move-in timeline and preferred viewing.",
+    demo: "https://chatdeck-ai-chatbot-for-real-estate.vercel.app/",
+  },
+  {
+    slug: "real-estate-app",
+    title: "Sacchidanand Realities",
+    type: "Nagpur property website",
+    tags: ["React", "JavaScript", "Tailwind CSS"],
+    image: "real-estate-app",
+    imageSize: [1272, 764],
+    alt: "Sacchidanand Realities homepage with a Nagpur property search by locality, property type and maximum budget",
+    summary:
+      "A property discovery website for Nagpur. It brings locality search, listing details and the site-visit enquiry form into one browsing flow.",
+    role: "Frontend developer",
+    scope: "Property search, listing details and site-visit enquiry",
+    challenge:
+      "A buyer needs to narrow down properties by area, type and budget before deciding which one to visit. The site also needs to show which listing details are still pending so buyers can set realistic expectations.",
+    decisions: [
+      [
+        "Let buyers start with what they know",
+        "The search form puts locality, property type and maximum budget together. Buyers can also browse by area or switch among flats, plots and commercial spaces in the listings section.",
+      ],
+      [
+        "Keep comparison details easy to find",
+        "The cards use consistent fields for configuration, area, price and possession. A details dialog keeps buyers on the listings page and shows which information is still pending.",
+      ],
+      [
+        "Make the next step clear",
+        "The site-visit form gives buyers a place to specify their preferred locality and budget. The demo clearly marks online enquiries as pending setup.",
+      ],
+    ],
+    result:
+      "The public demo shows property discovery with placeholder listings. Visitors can filter the cards and open project details. Live inventory and online enquiry submission are pending.",
+    demo: "https://ritesh3263.github.io/Real-Estate-App/",
+    repo: person.github + "/Real-Estate-App",
   },
   {
     slug: "green-bus",
@@ -149,32 +213,6 @@ export const projects: Project[] = [
     demo: "https://ritesh3263.github.io/sneak-hype/",
     repo: person.github + "/sneak-hype",
   },
-];
-export const services = [
-  [
-    "Frontend development",
-    "I turn a Figma prototype or a product brief into responsive React and Angular interfaces. For growing products, I build reusable components so the next feature fits the existing UI.",
-    "Green Bus",
-    "green-bus",
-  ],
-  [
-    "Shopify & e-commerce",
-    "I set up Shopify stores, customize Liquid themes and organize product pages, collections, payments and shipping. I also work on Amazon listings and A+ Content.",
-    "From ad to order",
-    "from-ad-to-order",
-  ],
-  [
-    "Performance marketing",
-    "I plan Meta and Amazon campaigns, test creative and review the path from click to checkout. I use conversion and cost data to decide what to change next.",
-    "From ad to order",
-    "from-ad-to-order",
-  ],
-  [
-    "AI-powered web apps",
-    "I build conversational features around a specific task, such as collecting preferences and turning them into a travel plan. I connect the interface to a model through a server-side API.",
-    "AI Travel Buddy",
-    "ai-travel-buddy",
-  ],
 ];
 export const experience = [
   [

@@ -2,9 +2,9 @@
 
 ## Start here
 
-Open the separate Portfolio.html file to review the site without installing dependencies. It contains the images, fonts, project pages and résumé. For web hosting use the static export in the deployment archive. The separate HTML preview uses hash navigation and a small local script so that it can work without Next.js.
+Open the separate Portfolio.html file to review the site without installing dependencies. It contains the images, fonts, Work page, case studies and résumé. For web hosting use the static export in the deployment archive. The separate HTML preview uses hash navigation and a small local script so that it can work without Next.js.
 
-The production site uses Next.js App Router, React, TypeScript and Tailwind CSS. It has one homepage, four project pages, a custom 404, metadata, Person structured data, a sitemap, robots.txt, local variable fonts, responsive WebP images, an SVG favicon, an Apple touch icon and a social sharing image. No database, credentials, tracking pixel or email service is required. The contact button opens an email app. A second button copies the address.
+The production site uses Next.js App Router, React, TypeScript and Tailwind CSS. It has a homepage, a Work archive, six case studies, a custom 404, metadata, Person structured data, a sitemap, robots.txt, local variable fonts, responsive WebP images, an SVG favicon, an Apple touch icon and a social sharing image. No database, credentials, tracking pixel or email service is required. The contact button opens an email app. A second button copies the address.
 
 ## Run locally
 
@@ -45,20 +45,20 @@ npm run build
 | --- | --- |
 | Email, social URLs, location, résumé path, navigation, SEO title and description | data/content.ts |
 | Project order, text, tags, demo URL, GitHub URL and case study sections | projects in data/content.ts |
-| Services and linked examples | services in data/content.ts. The Expertise link points to this section. |
 | Experience, roles, dates and results | experience in data/content.ts |
+| How I can help | The Expertise link goes to #services. The first service is selected by default. Edit the solutions array in data/solutions.ts. Give each entry a unique key. Add a matching icon in components/ServiceGuide.tsx. The component falls back to a code icon. |
 | Hero, career highlights, skills, career story, education | app/page.tsx |
 | Footer, project art, shared buttons | components/Shared.tsx |
 | Mobile menu, clipboard and pointer behavior | components/Controls.tsx |
-| Navigation easing and wheel movement | components/scroll.mjs, shared with the standalone preview |
+| Navigation easing and wheel movement | components/scroll.mjs for section links, service controls and the standalone file. The web build uses components/SmoothSnapProvider.tsx for Lenis wheel handling. |
 | Case layout | app/work/[slug]/page.tsx |
-| Colors, typography, layout, motion and breakpoints | app/hero.css, app/globals.css, app/responsive.css, app/finish.css and app/viewport.css |
+| Colors, typography, layout, motion and breakpoints | app/hero.css, app/globals.css, app/responsive.css, app/finish.css, app/viewport.css and app/services.css |
 | Résumé, icons, fonts, image files and share preview | public |
 | Metadata and sitemap | data/meta.ts, app/layout.tsx, app/sitemap.ts and app/robots.ts |
 
 ### Add a project
 
-Duplicate a project object in the projects array. Give it a unique lowercase hyphenated slug. Supply the role, scope, challenge, decisions, result, image name and an accurate alt description. The image name is the filename without the extension. Add two WebP files to public/images, for example studio.webp at 1600 px wide and studio-sm.webp at 820 px wide. Use a roughly 2.1 to 1 screenshot ratio. Add a background rule such as .art.studio in app/globals.css. The parcel uses an illustration. For other images, ArtDetail in components/Shared.tsx adds optional artwork to the project cards. Update the matching rules in app/finish.css if the source screenshot changes. Include demo and repo only when public. If a project has neither, adjust the contact label in app/work/[slug]/page.tsx for its subject. Update related services if you remove or rename a project. The project numbers, routes, next links and sitemap update when rebuilt.
+Duplicate a project object in the projects array. Give it a unique lowercase hyphenated slug. Supply the role, scope, challenge, decisions, result, image name and an accurate alt description. The image name is the filename without the extension. Add two WebP files to public/images, for example studio.webp at 1600 px wide and studio-sm.webp at 820 px wide. Use a roughly 2.1 to 1 screenshot ratio. Add a background rule such as .art.studio in app/globals.css. The parcel uses an illustration. For other images, ArtDetail in components/Shared.tsx adds optional artwork to the project cards. Update the matching rules in app/finish.css if the source screenshot changes. Include demo and repo only when public. If a project has neither, adjust the contact label in app/work/[slug]/page.tsx for its subject. Homepage cards, both Work archive views, case study routes, next links and the sitemap update when rebuilt.
 
 ### Replace other assets
 

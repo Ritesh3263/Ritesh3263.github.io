@@ -5,6 +5,8 @@ import "./responsive.css";
 import "./finish.css";
 import "./hero.css";
 import "./viewport.css";
+import "./services.css";
+import "./work.css";
 import { meta } from "@/data/meta";
 import { SmoothSnapProvider } from "@/components/SmoothSnapProvider";
 export const metadata: Metadata = {

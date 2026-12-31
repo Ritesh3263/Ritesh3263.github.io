@@ -38,17 +38,10 @@
   .tags {
     margin-bottom: 27px;
   }
-  .split,
   .bio,
   .story section {
     grid-template-columns: 1fr;
     gap: 30px;
-  }
-  .split h2 br {
-    display: none;
-  }
-  .split h2 br:after {
-    content: " ";
   }
   .bio h2 {
     margin-top: 20px;
@@ -103,9 +96,6 @@
   }
 }
 @media (max-width: 390px) {
-  .answer {
-    padding-left: 0;
-  }
   h2 {
     font-size: 40px;
   }

@@ -1,0 +1,234 @@
+html {
+  scroll-padding-top: var(--section-offset, 92px);
+}
+.solution .micro,
+.guideList button {
+  display: flex;
+  align-items: center;
+}
+.guideLayout {
+  display: grid;
+  grid-template-columns: minmax(265px, 31%) 1fr;
+  gap: 5%;
+  align-items: stretch;
+}
+.guideList {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 5px;
+}
+.guideList button {
+  width: 100%;
+  text-align: left;
+  min-height: clamp(50px, 7.1svh, 77px);
+  padding: 10px clamp(12px, 1.3vw, 24px);
+  gap: clamp(10px, 1.1vw, 20px);
+  border-radius: 14px;
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  font-size: clamp(16px, 1.45vw, 23px);
+  transition:
+    background-color 0.17s,
+    color 0.17s;
+}
+.guideList button svg {
+  flex: none;
+}
+.guideList button svg:last-child {
+  margin-left: auto;
+}
+.guideList button:hover {
+  background: #ffe6d4;
+}
+.guideList button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.guideList button[aria-pressed="true"] svg {
+  color: #ff7436;
+}
+.guideContent {
+  background: white;
+  border-radius: 24px;
+  padding: clamp(22px, 2.45vw, 42px);
+  box-shadow: 0 0 0 1px #2814000c;
+}
+.solution .micro {
+  color: var(--rust);
+  gap: 6px 15px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.solution .micro span + span {
+  color: var(--muted);
+}
+.solution h3 {
+  font-size: clamp(28px, min(3vw, 5.2svh), 51px);
+  max-width: 26ch;
+  margin: clamp(14px, 2.7svh, 28px) 0;
+  line-height: 1.07;
+  letter-spacing: -0.053em;
+  font-weight: 610;
+  text-wrap: pretty;
+}
+.solution ul {
+  display: grid;
+  gap: clamp(9px, 1.45svh, 17px);
+}
+.solution li {
+  display: flex;
+  gap: 12px;
+  font-size: clamp(16px, 1.24vw, 20px);
+  line-height: 1.45;
+  letter-spacing: -0.019em;
+}
+.solution li svg {
+  color: var(--rust);
+  margin-top: 3px;
+  flex: none;
+}
+.solution dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  padding-top: clamp(14px, 2.6svh, 28px);
+  margin: clamp(18px, 2.8svh, 28px) 0 12px;
+  border-top: 1px solid var(--line);
+}
+.solution dt {
+  margin-bottom: 5px;
+  font-size: clamp(16px, 1.2vw, 20px);
+  font-weight: 660;
+  letter-spacing: -0.032em;
+}
+.solution dd {
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.48;
+  color: #554c43;
+  letter-spacing: -0.008em;
+}
+.solution .pill {
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .solution[aria-hidden="false"] {
+    animation: enter 0.2s ease-out;
+  }
+}
+/* Keep the category list and contact link still as the selected panel changes. */
+@media (width > 850px) {
+  .guideContent {
+    display: grid;
+  }
+  .solution {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .solution[aria-hidden="true"] {
+    visibility: hidden;
+  }
+  .solution dl {
+    margin-bottom: 18px;
+  }
+  .solution .pill {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+}
+@media (width > 850px) and (max-height: 780px) {
+  .guideContent {
+    padding: 20px clamp(20px, 2vw, 30px);
+  }
+  .solution h3 {
+    margin-block: 14px;
+  }
+  .solution dl {
+    margin-block: 14px;
+    padding-top: 12px;
+  }
+  .solution ul {
+    gap: 8px;
+  }
+  .solution .pill {
+    min-height: 46px;
+    padding: 5px 5px 5px 17px;
+  }
+  .solution .coin {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 1000px) {
+  .guideLayout {
+    gap: 3%;
+  }
+  .solution dl {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+@media (width <= 850px) {
+  .solution[aria-hidden="true"] {
+    display: none;
+  }
+  .guideLayout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .guideList {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .guideList button {
+    gap: 8px;
+    min-height: 45px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #efe9df;
+    font-size: clamp(14px, 2.5vw, 17px);
+  }
+  .guideList button svg:last-child {
+    display: none;
+  }
+  .guideList button svg {
+    width: 17px;
+  }
+  .guideContent {
+    padding: 20px;
+    border-radius: 18px;
+  }
+  .solution .micro {
+    font-size: 11px;
+    letter-spacing: 0.035em;
+  }
+  .solution li {
+    gap: 9px;
+  }
+}
+@media (max-width: 500px) {
+  .guideList button svg {
+    display: none;
+  }
+  .guideList button {
+    padding: 9px;
+    justify-content: center;
+    text-align: center;
+  }
+  .solution .micro {
+    display: block;
+  }
+  .solution .micro span {
+    display: block;
+  }
+  .solution .micro span + span {
+    margin-top: 4px;
+  }
+  .solution h3 {
+    font-size: 27px;
+  }
+  .solution dl {
+    margin-top: 18px;
+  }
+}

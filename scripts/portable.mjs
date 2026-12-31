@@ -1,5 +1,5 @@
 // Optional, self-contained review file. Use out/ for production.
-import { readFileSync as read, readdirSync as ls, writeFileSync as save } from "node:fs";
+import { existsSync, readFileSync as read, readdirSync as ls, writeFileSync as save } from "node:fs";
 import { extname } from "node:path";
 import { installScrolling } from "../components/scroll.mjs";
 const pages = {},
@@ -25,7 +25,11 @@ const css = [...load("index.html").matchAll(/rel="stylesheet" href="([^"]+)"/g)]
   .map(([, path]) => load(path))
   .join("\n")
   .replaceAll(/\/fonts\/[\w-]+\.woff2/g, (f) => embed(f));
-for (const path of ["", ...ls("out/work").map((slug) => "work/" + slug + "/")]) {
+const studies = ls("out/work", { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => "work/" + entry.name + "/")
+  .filter((path) => existsSync("out/" + path + "index.html"));
+for (const path of ["", "work/", ...studies]) {
   const source = load(path + "index.html");
   pages[path] = source
     .split("<body>")[1]
@@ -89,8 +93,6 @@ function run({ pages, assets }) {
       };
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-    const target = document.getElementById(fragment);
-    if (target instanceof HTMLDetailsElement) target.open = true;
     if (route && subtarget) document.getElementById(subtarget)?.scrollIntoView();
     if (!route && fragment) document.getElementById(fragment)?.scrollIntoView();
   }

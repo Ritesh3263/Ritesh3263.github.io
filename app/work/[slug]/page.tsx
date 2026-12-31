@@ -24,7 +24,7 @@ export default async function Project(route: Route) {
     <div id="top">
       <TopBar />
       <main className="section study" id="main">
-        <a className="back" href="/#work">
+        <a className="back" href="/work/">
           <ArrowLeft size={18} /> All work
         </a>
         <h1>{p.title}</h1>
@@ -33,7 +33,7 @@ export default async function Project(route: Route) {
           {[
             ["My role", p.role],
             ["Scope", p.scope],
-            ["Tools", p.tags.join(" · ")],
+            [p.tagsLabel ?? "Tools", p.tags.join(" · ")],
           ].map(([a, b]) => (
             <div key={a}>
               <div className="micro">{a}</div>

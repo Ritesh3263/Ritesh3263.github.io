@@ -64,13 +64,11 @@ body {
   outline-offset: 4px;
   box-shadow: 0 0 0 5px white;
 }
-button,
-summary {
+button {
   cursor: pointer;
 }
 a,
-button,
-summary {
+button {
   touch-action: manipulation;
 }
 .skip {
@@ -100,7 +98,6 @@ summary {
 .mini,
 .back,
 .copy,
-.answer a,
 .footline a {
   display: inline-flex;
   align-items: center;
@@ -143,29 +140,28 @@ summary {
   text-decoration-thickness: 1px;
 }
 .under svg,
-.answer a svg,
 .back svg {
   transition: transform 0.25s;
 }
-.pill:hover {
+.pill:hover{
   transform: translateY(-2px);
   box-shadow: 0 5px 16px #2f100f20;
 }
 .pill:is(:hover, :focus-visible) .coin {
   transform: rotate(45deg);
+  
 }
 .heroLinks .pill:is(:hover, :focus-visible) .coin,
 #experience .pill:is(:hover, :focus-visible) .coin {
-  transform: translateY(2px);
+  /* transform: translateY(2px); */
+  transform: translateY(-1px);
+  box-shadow: 0 5px 16px #2f100f20;
 }
 .under:hover svg {
   transform: translate(2px, -2px);
 }
 .back:hover svg {
   transform: translateX(-4px);
-}
-.answer a:hover svg {
-  transform: translateX(4px);
 }
 @keyframes enter {
   from {
@@ -352,7 +348,6 @@ sup {
   margin: clamp(44px, 5vw, 90px) 0 20px;
 }
 .project p,
-.answer p,
 .job p,
 .bio p,
 .story p,
@@ -397,6 +392,12 @@ sup {
 }
 .art.bus {
   background: radial-gradient(ellipse at 14% 19%, #ceffe3, #73ce9e 49%, #16825c);
+}
+.art.real-estate-app {
+  background: radial-gradient(ellipse at 20% 15%, #f6e8d6, #cbaf92 58%, #766154);
+}
+.art.chatdeck {
+  background: radial-gradient(ellipse at 20% 10%, #dbfaf3, #7fc8b9 54%, #306462);
 }
 .art.travel {
   background: radial-gradient(
@@ -453,54 +454,18 @@ sup {
   transform: perspective(1150px) scale(1.025);
 }
 /* Services, experience and contact */
-.split,
 .bio {
   display: grid;
   grid-template-columns: 40% 1fr;
   gap: 5%;
 }
-details,
 .job,
 .next {
   border-top: 1px solid var(--line);
 }
-details:last-child {
-  border-bottom: 1px solid var(--line);
-}
-summary {
-  padding: 26px 0;
-  display: flex;
-  gap: 22px;
-  align-items: center;
-  font-size: clamp(23px, 2.5vw, 46px);
-  font-weight: 550;
-  letter-spacing: -0.055em;
-  line-height: 1.18;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary svg {
-  margin-left: auto;
-  flex-shrink: 0;
-  transition: transform 0.2s;
-}
-details[open] svg:not(a svg) {
-  transform: rotate(45deg);
-}
-summary:hover,
-summary .micro,
-.answer a,
 .bio .micro,
 .job .micro {
   color: var(--rust);
-}
-.answer {
-  max-width: 62ch;
-  padding: 0 10px 22px 40px;
-}
-.answer a {
-  margin-top: 13px;
 }
 .bio {
   padding: clamp(30px, 4.5vw, 80px);
@@ -569,7 +534,7 @@ footer {
   font-size: 14px;
 }
 .sign {
-  font: 850 min(26vw, 465px)/1 Shoulders;
+  font: 850 min(26vw, 365px)/1 Shoulders;
   color: var(--cream);
   letter-spacing: -0.065em;
   transform: rotate(-8deg);
@@ -599,6 +564,12 @@ footer {
 .study h1 {
   font-size: clamp(55px, 9vw, 162px);
   margin: 38px 0 26px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 460px) {
+  .study h1 {
+    font-size: clamp(37px, 12vw, 55px);
+  }
 }
 .dek {
   max-width: 41ch;

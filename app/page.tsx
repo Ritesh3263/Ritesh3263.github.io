@@ -1,15 +1,14 @@
 import {
   ArrowUpRight,
-  ArrowRight,
   ArrowDown,
-  Plus,
   FileDown,
   Globe,
-  ArrowDownToLine,
+  ArrowRightToLine,
 } from "lucide-react";
+import { ServiceGuide } from "@/components/ServiceGuide";
 import { TopBar, MenuButton } from "@/components/Controls";
 import { Pill, Artwork, Contact } from "@/components/Shared";
-import { person, origin, navigation, projects, services, experience } from "@/data/content";
+import { person, origin, navigation, projects, experience } from "@/data/content";
 
 function Hero() {
   return (
@@ -48,7 +47,7 @@ function Hero() {
       <div className="panel">
         <nav aria-label="Introduction">
           {navigation.slice(0, 3).map(([label, id]) => (
-            <a key={id} href={"#" + id}>
+            <a key={id} href={id === "work" ? "/work/" : "#" + id}>
               {label}
             </a>
           ))}
@@ -77,12 +76,13 @@ function Hero() {
             ads.
           </p>
           <div className="heroLinks">
-            <Pill href="#work" down>
-              View work
-            </Pill>
-            <a className="resumeLink" href={person.resume} download>
-              Résumé <ArrowDownToLine size={19} />
+            
+            <Pill href={person.resume} down download>Résumé</Pill>
+            <a href="#work" className="resumeLink">
+              View work <ArrowRightToLine size={19} />
             </a>
+
+
           </div>
         </div>
         <ul className="proof" aria-label="Career highlights">
@@ -139,34 +139,8 @@ function Work() {
         {featured}
       </div>
       {rest}
-    </section>
-  );
-}
-
-function Services() {
-  return (
-    <section id="services" className="section split">
-      <h2>
-        How I <br />
-        can help
-      </h2>
-      <div>
-        {services.map(([name, body, example, slug], i) => (
-          <details key={slug + i} id={"service-" + (i + 1)} name="services" open={i === 0}>
-            <summary>
-              <span className="micro">0{i + 1}</span>
-              {name}
-              <Plus />
-            </summary>
-            <div className="answer">
-              <p>{body}</p>
-              <a href={"/work/" + slug + "/"}>
-                {example}
-                <ArrowRight size={18} />
-              </a>
-            </div>
-          </details>
-        ))}
+      <div className="workArchiveLink">
+        <Pill href="/work/">All {projects.length} projects</Pill>
       </div>
     </section>
   );
@@ -247,7 +221,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Work />
-        <Services />
+        <ServiceGuide />
         <About />
       </main>
       <Contact />

@@ -1,0 +1,236 @@
+/* The home page keeps its featured cards. This link opens the complete index. */
+.workArchiveLink {
+  display: flex;
+  justify-content: center;
+}
+
+nav a[aria-current="page"] {
+  background: #2412060d;
+}
+
+.workArchive {
+  padding-bottom: clamp(20px, 4vw, 50px);
+}
+
+.archiveIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 25rem);
+  align-items: end;
+  gap: clamp(18px, 5vw, 90px);
+  padding-bottom: clamp(25px, 4.5vw, 65px);
+  border-bottom: 1px solid var(--line);
+}
+
+.archiveIntro h1 {
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(74px, 14vw, 220px);
+  font-weight: 680;
+  line-height: 0.88;
+  letter-spacing: -0.086em;
+}
+
+.archiveIntro h1 sup {
+  font-size: clamp(14px, 1.55vw, 24px);
+  top: 0;
+  margin-left: 0.7em;
+  letter-spacing: -0.04em;
+}
+
+.archiveIntro p {
+  color: #56504a;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+
+.archiveIntro .under {
+  margin-top: 8px;
+}
+
+.archiveControls {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 17px clamp(22px, 3.6vw, 54px);
+}
+
+.archiveToggle {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+}
+
+.archiveToggle label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.archiveToggle input:checked + label {
+  background: var(--ink);
+  color: white;
+}
+
+.archiveToggle input:focus-visible + label {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+
+.archiveIndex,
+.archiveBody:has(#work-index:checked) .archiveGrid {
+  display: none;
+}
+
+.archiveBody:has(#work-index:checked) .archiveIndex {
+  display: block;
+}
+
+.archiveGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(30px, 6vw, 96px) clamp(12px, 2.4vw, 38px);
+}
+
+.archiveGrid > li {
+  grid-column: span 7;
+}
+
+@media (width > 760px) {
+  .archiveGrid > li:nth-child(4n + 1):last-child {
+    grid-column: 3 / 11;
+  }
+}
+
+.archiveGrid > li:nth-child(4n + 2) {
+  grid-column: 9 / -1;
+  margin-top: clamp(35px, 6vw, 100px);
+}
+
+.archiveGrid > li:nth-child(4n + 3) {
+  grid-column: 1 / 6;
+}
+
+.archiveGrid > li:nth-child(4n + 4) {
+  grid-column: 7 / -1;
+  margin-top: clamp(25px, 4vw, 68px);
+}
+
+.archiveCard {
+  display: block;
+  border-radius: 16px 16px 5px 5px;
+}
+
+.archiveCard .art {
+  aspect-ratio: 1.38;
+  min-height: 0;
+}
+
+.archiveCard .detail {
+  display: none;
+}
+
+.archiveCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding-top: 16px;
+}
+
+.archiveCaption h2,
+.archiveRow h2 {
+  font-size: clamp(23px, 2.7vw, 45px);
+  text-wrap: pretty;
+}
+
+.archiveCaption p,
+.archiveTools,
+.archiveRow p {
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.archiveCaption p,
+.archiveTools {
+  margin-top: 5px;
+}
+
+.archiveTools {
+  font-size: 13px;
+}
+
+.archiveArrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  flex: none;
+  transition: background-color 0.18s ease;
+}
+
+.archiveCard:is(:hover, :focus-visible) .archiveArrow {
+  background-color: var(--accent);
+}
+
+.archiveRow {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1.35fr 1fr auto;
+  gap: clamp(12px, 2vw, 32px);
+  align-items: center;
+  padding: 22px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.archiveIndex li:first-child .archiveRow {
+  border-top: 1px solid var(--line);
+}
+
+.archiveRow:is(:hover, :focus-visible) {
+  background: #ffe6d4;
+}
+
+@media (max-width: 760px) {
+  .archiveIntro {
+    grid-template-columns: 1fr;
+  }
+
+  .archiveControls {
+    justify-content: flex-start;
+  }
+
+  .archiveGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archiveGrid > li:nth-child(n) {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .archiveRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 15px;
+  }
+
+  .archiveRow p {
+    grid-column: 1;
+  }
+
+  .archiveRow svg {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

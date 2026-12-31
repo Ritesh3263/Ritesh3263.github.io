@@ -40,7 +40,7 @@
   position: relative;
   z-index: 3;
   justify-content: space-between;
-  padding: clamp(12px, 2.32cqw, 26px) 5.6cqw 0 4cqw;
+  padding: clamp(12px, 2.32cqw, 12px) 5.6cqw 0 4cqw;
 }
 .identity {
   gap: 2.7cqw;
@@ -75,9 +75,11 @@
 }
 .portrait {
   position: absolute;
-  bottom: -1px;
-  left: 44%;
-  width: min(107cqw, 83.4cqh);
+  bottom: -100px;
+  left: 49%;
+  /* width: min(107cqw, 83.4cqh); */
+  /* width: min(128.4cqw, 100.08cqh); */
+  width: min(117.7cqw, 91.74cqh);
   max-width: none;
   transform: translateX(calc(-50% + var(--drift, 0px)));
   transition: transform 0.32s cubic-bezier(0.22, 0.64, 0.36, 1);
@@ -133,7 +135,7 @@
 }
 .panel nav a:not(.mini):hover,
 .resumeLink:hover {
-  color: #aa350f;
+  /* color: #aa350f; */
 }
 .panel .mini {
   background: #191714;

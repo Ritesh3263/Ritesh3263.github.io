@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useRef,
+  useState,
   type ReactNode,
 } from 'react';
 import { ReactLenis, useLenis } from 'lenis/react';
@@ -80,13 +81,22 @@ export function SmoothSnapProvider({
   children: ReactNode;
   selector?: string;
 }) {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   return (
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
-        smoothWheel: true,
-        anchors: true,
+        lerp: 0.18,
+        smoothWheel: !reduced,
+        // Section links are handled by the shared accessible scroll controller.
+        anchors: false,
       }}
     >
       <SnapController selector={selector}>{children}</SnapController>

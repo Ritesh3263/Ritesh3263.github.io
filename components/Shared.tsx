@@ -7,14 +7,16 @@ export function Pill({
   children,
   light = false,
   down = false,
+  download = false,
 }: {
   href: string;
   children: React.ReactNode;
   light?: boolean;
   down?: boolean;
+  download?: boolean;
 }) {
   return (
-    <a href={href} className={"pill " + (light ? "light" : "")}>
+    <a href={href} download={download} className={"pill " + (light ? "light" : "")}>
       {children}
       <span className="coin">{down ? <ArrowDown size={20} /> : <ArrowUpRight size={20} />}</span>
     </a>
@@ -23,6 +25,8 @@ export function Pill({
 
 export function Artwork({ project: p, priority = false }: { project: Project; priority?: boolean }) {
   const box = p.image === "parcel";
+  const [imageWidth, imageHeight] =
+    p.imageSize ?? [1600, p.image === "bus" ? 766 : p.image === "shoes" ? 783 : 760];
   return (
     <div className={"art " + p.image}>
       {!priority && <ArtDetail name={p.image} />}
@@ -43,10 +47,10 @@ export function Artwork({ project: p, priority = false }: { project: Project; pr
           </div>
           <img
             alt={p.alt}
-            width="1600"
-            height={p.image === "bus" ? 766 : p.image === "shoes" ? 783 : 760}
+            width={imageWidth}
+            height={imageHeight}
             src={"/images/" + p.image + ".webp"}
-            srcSet={"/images/" + p.image + "-sm.webp 820w, /images/" + p.image + ".webp 1600w"}
+            srcSet={"/images/" + p.image + "-sm.webp 820w, /images/" + p.image + ".webp " + imageWidth + "w"}
             sizes={priority ? "96vw" : "(max-width: 850px) 92vw, 52vw"}
             loading={priority ? "eager" : "lazy"}
           />

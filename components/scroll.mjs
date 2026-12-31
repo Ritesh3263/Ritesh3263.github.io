@@ -53,6 +53,17 @@ export function installScrolling() {
     };
     frame = requestAnimationFrame(step);
   }
+  function selectService(button) {
+    const guide = button.closest("#services");
+    if (!guide) return;
+    const id = button.getAttribute("aria-controls");
+    guide.querySelectorAll("[data-solution]").forEach((option) => {
+      option.setAttribute("aria-pressed", String(option === button));
+    });
+    guide
+      .querySelectorAll(".solution")
+      .forEach((panel) => panel.setAttribute("aria-hidden", String(panel.id !== id)));
+  }
   function navigate(event) {
     if (
       event.defaultPrevented ||
@@ -63,6 +74,11 @@ export function installScrolling() {
       event.altKey
     )
       return;
+    const control = event.target.closest?.("button[data-solution]");
+    if (control) {
+      selectService(control);
+      return;
+    }
     const link = event.target.closest?.('a[href^="#"]');
     if (!link || link.target || link.hasAttribute("download")) return;
     const hash = link.hash;
@@ -78,7 +94,6 @@ export function installScrolling() {
       }
     }
     event.preventDefault();
-    if (target instanceof HTMLDetailsElement) target.open = true;
     selected = target;
     const y = position(target);
     if (!target.hasAttribute("tabindex")) {
@@ -92,6 +107,10 @@ export function installScrolling() {
   // keyboard commands, zoom and nested dialogs to the browser.
   function wheel(event) {
     selected = null;
+    if (document.documentElement?.classList?.contains("lenis")) {
+      stop();
+      return;
+    }
     const delta = event.deltaY;
     const notch =
       event.deltaMode === 1 ||

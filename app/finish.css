@@ -208,7 +208,6 @@
   filter: blur(6px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .answer,
   dialog[open] nav a {
     animation: enter 0.21s cubic-bezier(0.22, 0.78, 0.22, 1) both;
   }

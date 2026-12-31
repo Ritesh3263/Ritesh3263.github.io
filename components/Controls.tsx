@@ -4,7 +4,13 @@ import { ArrowUpRight, Check, Copy, Menu, X } from "lucide-react";
 import { installScrolling } from "./scroll.mjs";
 import { navigation, person } from "@/data/content";
 
-export function MenuButton({ home = false }: { home?: boolean }) {
+type NavigationProps = { home?: boolean; workIndex?: boolean };
+
+function sectionHref(id: string, home: boolean) {
+  return id === "work" ? "/work/" : (home ? "" : "/") + "#" + id;
+}
+
+export function MenuButton({ home = false, workIndex = false }: NavigationProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, set] = useState(false);
   return (
@@ -31,7 +37,12 @@ export function MenuButton({ home = false }: { home?: boolean }) {
         </div>
         <nav aria-label="Mobile">
           {navigation.map(([label, id]) => (
-            <a key={id} onClick={() => dialog.current?.close()} href={(home ? "" : "/") + "#" + id}>
+            <a
+              key={id}
+              onClick={() => dialog.current?.close()}
+              href={sectionHref(id, home)}
+              aria-current={workIndex && id === "work" ? "page" : undefined}
+            >
               {label}
               <ArrowUpRight />
             </a>
@@ -45,7 +56,7 @@ export function MenuButton({ home = false }: { home?: boolean }) {
   );
 }
 
-export function TopBar({ home = false }: { home?: boolean }) {
+export function TopBar({ home = false, workIndex = false }: NavigationProps) {
   const [active, set] = useState(false);
   useEffect(installScrolling, []);
   useEffect(() => {
@@ -56,14 +67,6 @@ export function TopBar({ home = false }: { home?: boolean }) {
       rootMargin: "-82px 0px 0px",
     });
     watch.observe(hero);
-    // Open the selected service before the browser scrolls to it.
-    const openService = (anchor: string) => {
-      const item = document.getElementById(anchor.slice(1));
-      if (item instanceof HTMLDetailsElement) item.open = true;
-    };
-    const follow = () => openService(location.hash);
-    follow();
-    window.addEventListener("hashchange", follow);
     const media = matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)");
     const onMove = (event: PointerEvent) => {
       if (!media.matches) return;
@@ -73,7 +76,6 @@ export function TopBar({ home = false }: { home?: boolean }) {
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       watch.disconnect();
-      window.removeEventListener("hashchange", follow);
       window.removeEventListener("pointermove", onMove);
     };
   }, [home]);
@@ -88,7 +90,11 @@ export function TopBar({ home = false }: { home?: boolean }) {
       </a>
       <nav aria-label="Site">
         {navigation.slice(0, 3).map(([t, id]) => (
-          <a key={id} href={path + "#" + id}>
+          <a
+            key={id}
+            href={sectionHref(id, home)}
+            aria-current={workIndex && id === "work" ? "page" : undefined}
+          >
             {t}
           </a>
         ))}
@@ -96,7 +102,7 @@ export function TopBar({ home = false }: { home?: boolean }) {
           Let’s talk <ArrowUpRight size={17} />
         </a>
       </nav>
-      <MenuButton home={home} />
+      <MenuButton home={home} workIndex={workIndex} />
     </header>
   );
 }
