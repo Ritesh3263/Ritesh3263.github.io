@@ -10,7 +10,7 @@ import { TopBar, MenuButton } from "@/components/Controls";
 import { Pill, Artwork, Contact } from "@/components/Shared";
 import { person, origin, navigation, projects, experience } from "@/data/content";
 
-function Hero() {
+function Hero() {  
   return (
     <section className="hero" aria-label="Introduction">
       <div className="poster">

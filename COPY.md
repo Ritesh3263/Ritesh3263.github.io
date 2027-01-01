@@ -28,7 +28,7 @@ View all 6 projects
 
 I launched a direct-to-consumer brand and managed both sides of a sale, from the ad someone sees to the page where they place an order.
 
-#### ChatDeck
+#### ChatMile
 
 A guided chatbot prototype for property websites. It answers a sample listing question and turns the buyer’s preferences into an enquiry an agent can use.
 
@@ -254,7 +254,7 @@ Grid · Index
 
 Founder & store manager · Storefront, acquisition and operations · Shopify · Amazon · Meta Ads
 
-### ChatDeck
+### ChatMile
 
 Web developer · Listing widget, guided conversation and agent handoff · Conversational UI · Lead qualification · Real estate
 
@@ -306,7 +306,7 @@ I brought a Shopify store and an Amazon catalog to market and ran the campaigns 
 
 [Discuss your store](#contact)
 
-## ChatDeck
+## ChatMile
 
 A guided chatbot prototype for property websites. It answers a sample listing question and turns the buyer’s preferences into an enquiry an agent can use.
 
@@ -318,7 +318,7 @@ A guided chatbot prototype for property websites. It answers a sample listing qu
 
 ### The challenge
 
-When a buyer asks about a home, the agent also needs to know the buyer’s budget, timing and preferred viewing slot. ChatDeck explores how to collect those details while the buyer is still on the listing page.
+When a buyer asks about a home, the agent also needs to know the buyer’s budget, timing and preferred viewing slot. ChatMile explores how to collect those details while the buyer is still on the listing page.
 
 ### Start with the property the buyer is viewing
 
@@ -332,7 +332,7 @@ The buyer picks a budget and move-in timeline, then chooses a preferred viewing 
 
 The public demo completes a simulated enquiry in the browser using preset replies. It shows the handoff with four fields: listing, budget, move-in timeline and preferred viewing.
 
-[Visit demo](https://chatdeck-ai-chatbot-for-real-estate.vercel.app/)
+[Visit demo](https://chatmile.vercel.app/)
 
 ## Sacchidanand Realities
 

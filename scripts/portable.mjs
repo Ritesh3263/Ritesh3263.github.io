@@ -26,10 +26,11 @@ const css = [...load("index.html").matchAll(/rel="stylesheet" href="([^"]+)"/g)]
   .map(([, path]) => load(path))
   .join("\n")
   .replaceAll(/\/fonts\/[\w-]+\.woff2/g, (f) => embed(f));
+const routeAliases = { "work/chatdeck/": "work/chatmile/" };
 const studies = ls("out/work", { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => "work/" + entry.name + "/")
-  .filter((path) => existsSync("out/" + path + "index.html"));
+  .filter((path) => !Object.hasOwn(routeAliases, path) && existsSync("out/" + path + "index.html"));
 for (const path of ["", "work/", ...studies]) {
   const source = load(path + "index.html");
   pages[path] = source
@@ -43,14 +44,15 @@ for (const path of ["", "work/", ...studies]) {
     .replaceAll('href="/#', 'href="#')
     .replaceAll('href="/"', 'href="#"');
 }
-const payload = JSON.stringify({ pages, assets }).replaceAll("<", "\\u003c");
-function run({ pages, assets }, observeWork) {
+const payload = JSON.stringify({ pages, assets, routeAliases }).replaceAll("<", "\\u003c");
+function run({ pages, assets, routeAliases }, observeWork) {
   const pdf = "/Ritesh-Kubde-Resume.pdf";
   const bytes = Uint8Array.from(atob(assets[pdf].split(",")[1]), (c) => c.charCodeAt(0));
   assets[pdf] = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
   let current, watcher, stopObservingWork;
   function mount() {
-    const [fragment, subtarget] = location.hash.slice(1).split("::");
+    const [requestedRoute, subtarget] = location.hash.slice(1).split("::");
+    const fragment = Object.hasOwn(routeAliases, requestedRoute) ? routeAliases[requestedRoute] : requestedRoute;
     const route = Object.hasOwn(pages, fragment) ? fragment : "";
     if (route !== current) {
       watcher?.disconnect();

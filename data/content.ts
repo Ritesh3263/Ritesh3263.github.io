@@ -68,20 +68,20 @@ export const projects: Project[] = [
       "I brought a Shopify store and an Amazon catalog to market and ran the campaigns that supported them. Managing inventory, fulfillment and returns gave me a practical reason to keep the promises in an ad consistent with the product page.",
   },
   {
-    slug: "chatdeck",
-    title: "ChatDeck",
+    slug: "chatmile",
+    title: "ChatMile",
     type: "Real estate chatbot prototype",
     tags: ["Conversational UI", "Lead qualification", "Real estate"],
     tagsLabel: "Focus",
-    image: "chatdeck",
+    image: "chatmile",
     imageSize: [1104, 648],
-    alt: "ChatDeck demo showing a property conversation beside the completed enquiry summary for an agent",
+    alt: "ChatMile demo showing a property conversation beside the completed enquiry summary for an agent",
     summary:
       "A guided chatbot prototype for property websites. It answers a sample listing question and turns the buyer’s preferences into an enquiry an agent can use.",
     role: "Web developer",
     scope: "Listing widget, guided conversation and agent handoff",
     challenge:
-      "When a buyer asks about a home, the agent also needs to know the buyer’s budget, timing and preferred viewing slot. ChatDeck explores how to collect those details while the buyer is still on the listing page.",
+      "When a buyer asks about a home, the agent also needs to know the buyer’s budget, timing and preferred viewing slot. ChatMile explores how to collect those details while the buyer is still on the listing page.",
     decisions: [
       [
         "Start with the property the buyer is viewing",
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     ],
     result:
       "The public demo completes a simulated enquiry in the browser using preset replies. It shows the handoff with four fields: listing, budget, move-in timeline and preferred viewing.",
-    demo: "https://chatdeck-ai-chatbot-for-real-estate.vercel.app/",
+    demo: "https://chatmile.vercel.app/",
   },
   {
     slug: "real-estate-app",

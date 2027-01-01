@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script
           strategy="afterInteractive"
           src="https://chatmile.vercel.app/widget.js"
-          data-bot-id="sacchidanand"
+          data-bot-id="zero-mile-digital"
           data-position="right"
         />
       </body>
