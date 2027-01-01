@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from 'next/script'
 import { origin, person, title, description } from "@/data/content";
 import "./globals.css";
 import "./responsive.css";
@@ -38,6 +39,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SmoothSnapProvider>{children}</SmoothSnapProvider>
+        <Script
+          strategy="afterInteractive"
+          src="https://chatmile.vercel.app/widget.js"
+          data-bot-id="sacchidanand"
+          data-position="right"
+        />
       </body>
     </html>
   );
