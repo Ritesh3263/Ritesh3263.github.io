@@ -2,6 +2,7 @@
 import { existsSync, readFileSync as read, readdirSync as ls, writeFileSync as save } from "node:fs";
 import { extname } from "node:path";
 import { installScrolling } from "../components/scroll.mjs";
+import { observeSelectedWork } from "../components/work-reveal.mjs";
 const pages = {},
   assets = {};
 const load = (path) => read("out/" + path, "utf8");
@@ -40,23 +41,25 @@ for (const path of ["", "work/", ...studies]) {
     )
     .replaceAll('href="/work/', 'href="#work/')
     .replaceAll('href="/#', 'href="#')
-    .replaceAll('href="/"', 'href="#top"');
+    .replaceAll('href="/"', 'href="#"');
 }
 const payload = JSON.stringify({ pages, assets }).replaceAll("<", "\\u003c");
-function run({ pages, assets }) {
+function run({ pages, assets }, observeWork) {
   const pdf = "/Ritesh-Kubde-Resume.pdf";
   const bytes = Uint8Array.from(atob(assets[pdf].split(",")[1]), (c) => c.charCodeAt(0));
   assets[pdf] = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-  let current, watcher;
+  let current, watcher, stopObservingWork;
   function mount() {
     const [fragment, subtarget] = location.hash.slice(1).split("::");
     const route = Object.hasOwn(pages, fragment) ? fragment : "";
     if (route !== current) {
       watcher?.disconnect();
+      stopObservingWork?.();
       current = route;
       let markup = pages[route];
       for (const [name, data] of Object.entries(assets)) markup = markup.replaceAll(name, data);
       document.body.innerHTML = markup;
+      stopObservingWork = observeWork();
       document.querySelectorAll("a[download]").forEach((el) => (el.download = pdf.slice(1)));
       const hero = document.querySelector(".hero"),
         bar = document.querySelector(".floating");
@@ -115,7 +118,9 @@ save(
     run.toString() +
     ")(" +
     payload +
-    ");(" +
+    ",(" +
+    observeSelectedWork.toString() +
+    "));(" +
     installScrolling.toString() +
     ")()</script></body></html>",
 );

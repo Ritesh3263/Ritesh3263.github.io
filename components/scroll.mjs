@@ -6,6 +6,7 @@ export function installScrolling() {
   let frame = 0;
   let wheelGoal = null;
   let selected = null;
+  let workArrival;
   function position(target) {
     if (target.id === "top") return 0;
     const bar = document.querySelector(".topbar");
@@ -22,10 +23,17 @@ export function installScrolling() {
     stop();
   }
 
+  function finishWorkArrival() {
+    const notify = workArrival;
+    workArrival = undefined;
+    notify?.();
+  }
+
   function stop() {
     cancelAnimationFrame(frame);
     frame = 0;
     wheelGoal = null;
+    finishWorkArrival();
   }
   function limit(y) {
     return Math.min(Math.max(0, document.documentElement.scrollHeight - innerHeight), Math.max(0, y));
@@ -33,13 +41,17 @@ export function installScrolling() {
   function move(top) {
     window.scrollTo({ top, behavior: "instant" });
   }
-  function travel(goal) {
+  function travel(goal, target) {
     stop();
     const start = scrollY;
     const distance = goal - start;
     if (reduced.matches || Math.abs(distance) < 3) {
       move(goal);
       return;
+    }
+    if (target.id === "work") {
+      target.dispatchEvent(new Event("work-scroll-start"));
+      workArrival = () => target.dispatchEvent(new Event("work-scroll-end"));
     }
     const duration = Math.min(510, 215 + 4.6 * Math.sqrt(Math.abs(distance)));
     const began = performance.now();
@@ -49,7 +61,10 @@ export function installScrolling() {
       const progress = 1 - (1 - t) ** 3 * (1 + 3 * t);
       move(start + distance * progress);
       if (t < 1) frame = requestAnimationFrame(step);
-      else frame = 0;
+      else {
+        frame = 0;
+        finishWorkArrival();
+      }
     };
     frame = requestAnimationFrame(step);
   }
@@ -101,7 +116,7 @@ export function installScrolling() {
       target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
     }
     target.focus({ preventScroll: true });
-    travel(y);
+    travel(y, target);
   }
   // Soften detented mouse wheels only. Leave precision scrolling, touch,
   // keyboard commands, zoom and nested dialogs to the browser.

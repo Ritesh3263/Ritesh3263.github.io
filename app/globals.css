@@ -309,8 +309,9 @@ sup {
   margin-bottom: clamp(32px, 4vw, 80px);
 }
 .sectionTitle p {
-  font-size: clamp(17px, 1.4vw, 24px);
+  font-size: clamp(17px, 1.4vw, 16px);
   max-width: 38ch;
+  align-self: start;
   line-height: 1.4;
   color: #56504a;
   text-wrap: pretty;

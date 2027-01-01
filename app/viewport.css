@@ -32,6 +32,7 @@ footer {
 }
 .project .art {
   min-height: min(48svh, 430px);
+  padding: 25px;
 }
 .projectInfo {
   padding-block: clamp(20px, 3.3svh, 42px);

@@ -12,15 +12,17 @@ Nagpur, India
 
 Frontend developer & digital marketer.
 
-I build websites and run my own brand. I design the Shopify store and manage Meta and Amazon ads.
+6+ years of experience spanning across website development, eCommerce and performance marketing, including building and running my own D2C brand.
 
 Résumé · View work
 
-4+ Years in frontend · 15+ UI features shipped · 3 Modules led
+4+ Years in frontend · 2+ Years in marketing · 8+ Modules led
 
 ### Selected work
 
-A look inside my e-commerce business and the web apps I’ve built.
+few pieces of web apps and business solutions I’ve built with modern technologies.
+
+View all 6 projects
 
 #### From ad to order
 
@@ -45,8 +47,6 @@ I connected a Next.js chat interface to Gemini so travelers can describe a trip 
 #### Sneak Hype
 
 I built a React storefront where shoppers can filter shoes by activity and add a pair to their cart from the catalog.
-
-All 6 projects
 
 ### How I can help
 

@@ -1,7 +1,92 @@
-/* The home page keeps its featured cards. This link opens the complete index. */
-.workArchiveLink {
-  display: flex;
-  justify-content: center;
+/* Keep the card and its links in place while the heading and artwork enter. */
+@media (prefers-reduced-motion: no-preference) {
+  #work {
+    --work-heading-rise: clamp(18px, 3vw, 26px);
+    --work-image-rise: clamp(20px, 3.8vw, 36px);
+  }
+
+  #work[data-work-arriving] .sectionTitle > * {
+    translate: 0 var(--work-heading-rise);
+  }
+
+  #work[data-work-arriving] .workLead .art {
+    opacity: 0.36;
+    translate: 0 var(--work-image-rise);
+  }
+
+  #work .sectionTitle[data-work-revealed] > * {
+    animation: work-rise 460ms cubic-bezier(0.2, 0.68, 0.28, 1) backwards;
+  }
+
+  #work .sectionTitle[data-work-revealed] > div {
+    animation-delay: 65ms;
+  }
+
+  #work .project[data-work-revealed] .art {
+    animation: work-preview-in 520ms cubic-bezier(0.2, 0.68, 0.28, 1) backwards;
+  }
+
+  #work .workLead .project[data-work-revealed] .art {
+    animation-delay: 70ms;
+  }
+}
+
+@keyframes work-rise {
+  from {
+    translate: 0 var(--work-heading-rise);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes work-preview-in {
+  from {
+    opacity: 0.36;
+    translate: 0 var(--work-image-rise);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The shared height lets each incoming card completely cover the previous card. */
+@media (prefers-reduced-motion: no-preference) {
+  #work[data-work-stack] {
+    display: block;
+    isolation: isolate;
+  }
+
+  #work[data-work-stack] > .workLead,
+  #work[data-work-stack] > .project {
+    position: sticky;
+  }
+
+  #work[data-work-stack] > .workLead {
+    top: calc(var(--work-stack-top) - var(--work-stack-intro));
+  }
+
+  #work[data-work-stack] > .project {
+    top: var(--work-stack-top);
+    margin-block-start: var(--work-stack-gap);
+  }
+
+  #work[data-work-stack] .project {
+    min-block-size: var(--work-stack-height);
+  }
+
+  /* Give a keyboard-focused card priority over cards farther down the stack. */
+  #work[data-work-stack] > :has(.caseButton a:focus-visible) {
+    z-index: 1;
+  }
+
+  #work[data-work-stack] > .workLead:has(.sectionTitle a:focus-visible) {
+    position: relative;
+    top: auto;
+  }
 }
 
 nav a[aria-current="page"] {

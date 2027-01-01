@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Menu, X } from "lucide-react";
 import { installScrolling } from "./scroll.mjs";
+import { observeSelectedWork } from "./work-reveal.mjs";
 import { navigation, person } from "@/data/content";
 
 type NavigationProps = { home?: boolean; workIndex?: boolean };
@@ -59,6 +60,7 @@ export function MenuButton({ home = false, workIndex = false }: NavigationProps)
 export function TopBar({ home = false, workIndex = false }: NavigationProps) {
   const [active, set] = useState(false);
   useEffect(installScrolling, []);
+  useEffect(() => (home ? observeSelectedWork() : undefined), [home]);
   useEffect(() => {
     if (!home) return;
     const hero = document.querySelector(".hero");

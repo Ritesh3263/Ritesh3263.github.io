@@ -270,6 +270,7 @@
     width: 79cqw;
     left: 44.5%;
     transform: translateX(-50%);
+    /* bottom: -80px; */
   }
   .panel {
     margin: 0;

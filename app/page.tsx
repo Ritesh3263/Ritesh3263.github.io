@@ -72,8 +72,7 @@ function Hero() {
             <span>&amp; digital marketer.</span>
           </h1>
           <p>
-            I build websites and run my own brand. I design the Shopify store and manage Meta and Amazon
-            ads.
+            6+ years of experience spanning across website development, eCommerce and performance marketing, including building and running my own D2C brand.          
           </p>
           <div className="heroLinks">
             
@@ -90,10 +89,10 @@ function Hero() {
             <b>4+</b> Years in frontend
           </li>
           <li>
-            <b>15+</b> UI features shipped
+            <b>2+</b> Years in marketing
           </li>
           <li>
-            <b>3</b> Modules led
+            <b>8+</b> Modules led
           </li>
         </ul>
       </div>
@@ -103,7 +102,7 @@ function Hero() {
 
 function Work() {
   const [featured, ...rest] = projects.map((p, i) => (
-    <article className={"project " + (i % 2 ? "dark" : "")} key={p.slug}>
+    <article className={"project " + (i % 2 ? "dark" : "")} key={p.slug} data-work-reveal>
       <div className="projectInfo">
         <div className="micro flex justify-between gap-3">
           <span>
@@ -130,18 +129,20 @@ function Work() {
   return (
     <section id="work" className="section stack">
       <div className="workLead">
-        <div className="sectionTitle">
+        <div className="sectionTitle" data-work-reveal>
           <h2>
             Selected work<sup>({String(projects.length).padStart(2, "0")})</sup>
           </h2>
-          <p>A look inside my e-commerce business and the web apps I’ve built.</p>
+          <div className="flex flex-col gap-2 text-right">
+            <p>few pieces of web apps and business solutions I’ve built with modern technologies.</p>
+            <a className="under justify-end!" href="/work/">
+              View all {projects.length} projects <ArrowUpRight aria-hidden="true" size={17} />
+            </a>
+          </div>
         </div>
         {featured}
       </div>
       {rest}
-      <div className="workArchiveLink">
-        <Pill href="/work/">All {projects.length} projects</Pill>
-      </div>
     </section>
   );
 }
