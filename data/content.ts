@@ -126,7 +126,7 @@ export const projects: Project[] = [
     ],
     result:
       "The public demo shows property discovery with placeholder listings. Visitors can filter the cards and open project details. Live inventory and online enquiry submission are pending.",
-    demo: "https://ritesh3263.github.io/Real-Estate-App/",
+    demo: "https://real-estate-app-theta-ashy.vercel.app/",
     repo: person.github + "/Real-Estate-App",
   },
   {
